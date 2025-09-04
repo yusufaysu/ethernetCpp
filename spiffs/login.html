@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Giriş Yap</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main-bg: #101c2c;
+      --card-bg: #182848;
+      --accent: #1976d2;
+      --accent-dark: #115293;
+      --text: #e3eafc;
+      --text-light: #b0b8c9;
+      --danger: #e74c3c;
+      --danger-dark: #c0392b;
+      --input-bg: #22304a;
+      --input-border: #2c3e5c;
+    }
+    body {
+      background: var(--main-bg);
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .login-container {
+      background: var(--card-bg);
+      border-radius: 14px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      padding: 38px 32px 32px 32px;
+      min-width: 320px;
+      max-width: 90vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h2 {
+      margin: 0 0 24px 0;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+    .login-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .login-form label {
+      font-size: 15px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+    .login-form input[type="text"],
+    .login-form input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--input-border);
+      border-radius: 6px;
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .login-form input[type="text"]:focus,
+    .login-form input[type="password"]:focus {
+      border: 1.5px solid var(--accent);
+    }
+    .login-form button {
+      margin-top: 10px;
+      padding: 12px 0;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 1px;
+    }
+    .login-form button:active {
+      background: var(--accent-dark);
+    }
+    .error-message {
+      color: var(--danger);
+      margin-top: 10px;
+      font-size: 15px;
+      text-align: center;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Akıllı Ev Paneli Giriş</h2>
+    <form class="login-form" id="loginForm" autocomplete="off">
+      <div>
+        <label for="username">Kullanıcı Adı</label>
+        <input type="text" id="username" name="username" required autofocus>
+      </div>
+      <div>
+        <label for="password">Şifre</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <button type="submit">Giriş Yap</button>
+      <div class="error-message" id="errorMsg"></div>
+    </form>
+  </div>
+  <script>
+    document.getElementById('loginForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const formData = `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData
+      });
+      const text = await res.text();
+      if (text === 'OK') {
+        window.location.href = '/panel.html';
+      } else {
+        document.getElementById('errorMsg').textContent = 'Kullanıcı adı veya şifre hatalı!';
+      }
+    };
+  </script>
+</body>
+</html>
